@@ -1,5 +1,5 @@
 // The whole site is one locked file. After the right password this worker opens it in memory and serves the pages from it.
-const V = 'd0aa514b8c48', NAME = 'wordground-' + V, ROOT = new URL(registration.scope).pathname;
+const V = 'abdf8ca0acef', NAME = 'wordground-' + V, ROOT = new URL(registration.scope).pathname;
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', woff2: 'font/woff2', pdf: 'application/pdf', mp4: 'video/mp4', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
 const db = () => new Promise((ok, no) => { const r = indexedDB.open('wordground', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const kv = async (mode, f) => { const d = await db(); try { return await new Promise((ok, no) => { const r = f(d.transaction('kv', mode).objectStore('kv')); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); } finally { d.close(); } };
